@@ -1,0 +1,11 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.11.1' }
+}
+allprojects {
+    repositories { google(); mavenCentral() }
+}
+configure(subprojects.findAll { it.name != 'android' }) {
+    apply plugin: 'java'
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
+}
